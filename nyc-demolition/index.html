@@ -52,7 +52,6 @@ b,strong{font-weight:600}
 /* ---------- opening ---------- */
 #open .stage{background:#fff}
 .hero{position:absolute;z-index:2;left:max(16px,4.5vw);top:max(16px,6vh);max-width:31rem;transition:none}
-.kicker{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:.8rem}
 .hero h1{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.02;letter-spacing:-.018em;font-weight:500}
 .dek{font-size:clamp(1.05rem,1.5vw,1.22rem);line-height:1.42;margin:1rem 0 1rem;max-width:27rem}
 .byline{font-family:var(--sans);font-size:.78rem;color:var(--mute)}
@@ -193,7 +192,6 @@ svg text{font-family:var(--sans)}
   <div class="stage">
     <canvas id="c-open" aria-hidden="true"></canvas>
     <header class="hero" id="hero">
-      <div class="kicker">Demolition in New York</div>
       <h1>Why New York Tears Down Its Buildings</h1>
       <p class="dek">About 72 percent of the buildings that have stood in Manhattan since 1889 are gone. This project tests the usual explanations against the city's own records.</p>
       <div class="byline">By <b>Eleanor Lewis</b> · November 2026</div>
@@ -306,7 +304,6 @@ svg text{font-family:var(--sans)}
 <!-- =========================================================== 6. MAP AND LOOKUP -->
 <section id="lookup" aria-labelledby="lk-title">
   <div class="lk-head">
-    <div class="kicker">Every lot in the city</div>
     <h2 id="lk-title">Which lots look like the ones that came down?</h2>
     <p>Each of the <span class="num">804,166</span> lots with a building in the five boroughs is scored by how closely it resembles lots demolished in the past. Unused floor area carries the most weight; age, size, use, borough, landmark status and recent rezonings adjust it.</p>
     <p>The score uses the limits in force before City of Yes, the version that could be tested. A version trained on demolitions from 2008 to 2020 put <b>67 percent</b> of the buildings demolished in 2020–23, which it had never seen, in the riskiest tenth of lots (a risk rank of 90 or higher). Since January 2024, demolition has been filed for <span class="num">2,555</span> scored lots; 48 percent were in that tenth.</p>
