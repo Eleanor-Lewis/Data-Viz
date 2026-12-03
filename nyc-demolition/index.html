@@ -6,7 +6,7 @@
 <title>Why New York Tears Down Its Buildings</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Road+Rage&display=swap" rel="stylesheet">
 <style>
 :root{
   /* one visual world: newsprint white, ink black, demolition red. Pinned full-height stages; text cards scroll over them. */
@@ -19,6 +19,7 @@
   --land:#f1efec;
   --serif:"Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --sans:"Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --display:"Road Rage", Impact, "Arial Narrow", sans-serif;
   color-scheme: light;
 }
 *{box-sizing:border-box}
@@ -52,7 +53,7 @@ b,strong{font-weight:600}
 /* ---------- opening ---------- */
 #open .stage{background:#fff}
 .hero{position:absolute;z-index:2;left:max(16px,4.5vw);top:max(16px,6vh);max-width:31rem;transition:none}
-.hero h1{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.02;letter-spacing:-.018em;font-weight:500}
+.hero h1{font-family:var(--display);font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1;letter-spacing:.005em;font-weight:400}
 .dek{font-size:clamp(1.05rem,1.5vw,1.22rem);line-height:1.42;margin:1rem 0 1rem;max-width:27rem}
 .byline{font-family:var(--sans);font-size:.78rem;color:var(--mute)}
 .byline b{color:var(--ink);font-weight:600}
@@ -66,7 +67,7 @@ b,strong{font-weight:600}
 #ov-stand{color:var(--red);background:#fff;padding:.45rem .7rem}
 #ov-gone{color:#fff;background:#141414;padding:.45rem .7rem}
 .question{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 6vw;text-align:center;z-index:2;opacity:0;pointer-events:none}
-.question h2{color:#fff;font-size:clamp(2.4rem,6.4vw,5.4rem);line-height:1.02;letter-spacing:-.025em;font-weight:500;max-width:14ch}
+.question h2{color:#fff;font-family:var(--display);font-size:clamp(2.4rem,6.4vw,5.4rem);line-height:1;letter-spacing:.005em;font-weight:400;max-width:14ch}
 
 /* ---------- charts ---------- */
 .chartwrap{position:absolute;inset:0}
@@ -79,7 +80,7 @@ svg text{font-family:var(--sans)}
 .sbeat{position:absolute;inset:0;z-index:2;pointer-events:none;display:grid;grid-template-columns:23vw minmax(0,1fr);align-items:center;gap:3.5vw;padding:0 4.5vw;visibility:hidden}
 .sbeat .bk,.sbeat .bt,.sbeat figure{opacity:0;will-change:opacity,transform}
 .sbeat .bk{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:.9rem}
-.sbeat .bt{font-family:var(--serif);font-size:clamp(3.2rem,6.4vw,6.6rem);line-height:.9;letter-spacing:-.035em;font-weight:500}
+.sbeat .bt{font-family:var(--display);font-size:clamp(3.2rem,6.4vw,6.6rem);line-height:.95;letter-spacing:.005em;font-weight:400}
 .sbeat .ph{display:grid;grid-template-columns:1fr 1fr;gap:1.8vw;align-items:start}
 .sbeat figure{margin:0;width:min(100%,calc((100svh - 15rem) * 1.3333))}
 .sbeat figure.f2{margin-top:9vh}
@@ -116,7 +117,7 @@ svg text{font-family:var(--sans)}
 /* ---------- map ---------- */
 #lookup{padding:12vh max(16px,4.5vw) 3rem;border-top:1px solid var(--rule)}
 .lk-head{max-width:44rem}
-.lk-head h2{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:1rem}
+.lk-head h2{font-family:var(--display);font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.02;letter-spacing:.005em;font-weight:400;margin-bottom:1rem}
 .lk-head p{margin:0 0 .8em;max-width:40rem}
 .lk-grid{display:grid;grid-template-columns:minmax(0,1fr) 22rem;gap:1.5rem;margin-top:1.8rem;align-items:start}
 @media (max-width:980px){.lk-grid{grid-template-columns:1fr}}
