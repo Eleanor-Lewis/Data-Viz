@@ -368,7 +368,6 @@ svg text{font-family:var(--sans)}
     <div class="step"><div class="card"><p>The limits are set by the city, and the city changes them. Rezonings adopted from 2003 to 2007 alone covered about <b>188,000 lots</b>: 14 percent got a higher limit and 23 percent a lower one.</p></div></div>
     <div class="step"><div class="card"><p>When a lot's limit went up, demolitions there rose about <b>2.2 times</b> as fast as on lots the city left alone. The pattern held in each of six rounds of rezoning between 2006 and 2024.</p><p class="note">95 percent interval: about 1.9 to 2.5. The grid indexes the comparison rate to 100: 216 represents 2.16 times that rate. Squares are illustrative, not observed building counts. Each round compares three years before a rezoning with three years after it.</p></div></div>
     <div class="step"><div class="card"><p>When the limit went down, the demolition rate fell to <b>0.68 times</b> that of lots left alone.</p><p class="note">The grid resets to 100, then falls to 68. 95 percent interval: 0.57 to 0.82 times the comparison rate. Two cautions: the city tends to raise limits where it already expects growth, and to lower them after waves of teardowns. Both can make the effects look larger.</p></div></div>
-    <div class="step"><div class="card"><p>In December 2024 the City Council adopted City of Yes for Housing Opportunity. Between the city's 2024 and 2026 lot records, about <b>541,000</b> lots with buildings got a higher limit, most of them through it.</p><p>If past patterns hold, this project's model expects about <b>3,500</b> building demolitions over three years under the new limits, against about 2,100 under the old ones. The rules are too new to test.</p></div></div>
     <div class="step tail"><div class="marker"></div></div>
   </div>
 </section>
@@ -1278,15 +1277,8 @@ function drawReplacement(cv, a, grow, la, B) {
     let s = '';
     const introA = seg(t, .15, .5) * (1-seg(t, 1.0, 1.2));
     if(introA>0)s+=bigNumber(B,'188,000','lots covered by rezonings the city adopted from 2003 to 2007',introA);
-    const gridA=seg(t,1.0,1.18)*(1-seg(t,3.02,3.3));
+    const gridA=seg(t,1.0,1.18);
     if(gridA>0)s+=grid(B,t,gridA);
-    const cA=seg(t,3.05,3.4), cg=ease(seg(t,3.15,3.75));
-    if(cA>0) {
-      const bars=[{label:'Old limits',v:2101,fill:INK,op:1,val:'2,101',vo:1},{label:'City of Yes limits',v:3465*cg,fill:RED,op:1,fo:.35,dash:true,val:'3,465 (untested)',vo:seg(t,3.6,3.85)}];
-      const B2=Object.assign({},B,B.wide?{x0:B.x0+(B.x1-B.x0)*.18,x1:B.x1-(B.x1-B.x0)*.18}:{});
-      s+=`<g opacity="${cA}">`+barsSVG(B2,[{title:'',op:1,bars}],5000,{title:'Building demolitions the model expects over three years',sub:'same model, old and new zoning limits; the new version is untested'})+'</g>';
-      if(cA>=1)svg.setAttribute('aria-label','Model projection over three years: 2,101 building demolitions under old limits and 3,465 under City of Yes limits. The new version is untested.');
-    }
     svg.innerHTML=s;
   }
   addScene('policy',draw);
