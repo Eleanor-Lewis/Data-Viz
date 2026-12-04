@@ -191,6 +191,41 @@ svg text{font-family:var(--sans)}
 @media (prefers-reduced-motion: reduce){
   *{scroll-behavior:auto}
 }
+
+/* ---------- neighborhood zoning model ---------- */
+#zoning{padding:clamp(3rem,7vw,7rem) max(16px,4.5vw);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);scroll-margin-top:24px}
+.zoning-layout{display:grid;grid-template-columns:minmax(240px,350px) minmax(0,680px);gap:clamp(2rem,5vw,6rem);justify-content:center;align-items:center;max-width:1200px;margin:auto}
+.zoning-copy h2{font:400 clamp(2.4rem,3.5vw,3.6rem)/.98 var(--display);letter-spacing:.005em;margin:0 0 1.2rem}
+.zoning-copy p{margin:0 0 1rem;font-size:1rem;line-height:1.55}
+.zoning-key{display:grid;gap:.75rem;padding:1.2rem 0 0;margin:1.4rem 0 0;border-top:1px solid var(--rule);list-style:none;font:400 .9rem/1.4 var(--sans)}
+.zoning-key li{display:flex;align-items:center;gap:.7rem}
+.zoning-key i{flex:0 0 17px;width:17px;height:17px;background:#fff;border:1px solid #c3bdb7}
+.zoning-key .red{background:rgba(176,18,27,.72);border-color:transparent}
+.zoning-figure{margin:0;min-width:0}
+.zoning-square{position:relative;width:100%;aspect-ratio:1;background:#fff;border:1px solid var(--rule);overflow:hidden}
+#zoning-view{display:block;width:100%;height:100%;touch-action:pan-y}
+#zoning-status{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:2rem;text-align:center;font:400 .9rem/1.5 var(--sans);color:var(--mute);background:#fff}
+#zoning-status[hidden]{display:none}
+.zoning-position{position:absolute;left:16px;bottom:15px;display:flex;align-items:center;gap:8px;padding:5px 8px;background:rgba(255,255,255,.92);font:400 .875rem/1.3 var(--sans);color:var(--ink);pointer-events:none}
+.zoning-position i{display:block;width:7px;height:7px;background:var(--red)}
+.zoning-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--rule)}
+#zoning-progress{display:block;width:100%;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+.zoning-navigation{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:12px;align-items:center;border-bottom:1px solid var(--rule);padding:16px 0}
+.zoning-navigation button{width:48px;height:48px;border:1px solid var(--rule);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.zoning-navigation button:hover{background:#f5f2ef;border-color:var(--ink)}
+.zoning-navigation button:disabled{opacity:.4;cursor:wait}
+.zoning-navigation svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6}
+.zoning-name{text-align:center;min-width:0}
+#zoning-name{font:600 clamp(1rem,1.6vw,1.2rem)/1.25 var(--sans);display:block}
+#zoning-count{display:block;font:400 .875rem/1.4 var(--sans);color:var(--mute);margin-top:4px;font-variant-numeric:tabular-nums}
+@media(max-width:900px),(max-aspect-ratio:6/5){
+  .zoning-layout{grid-template-columns:1fr;max-width:680px;gap:1.8rem}
+  .zoning-copy h2{font-size:clamp(2.6rem,8vw,4rem);max-width:none}
+  .zoning-copy p{max-width:42rem}
+  .zoning-key{display:flex;flex-wrap:wrap;gap:.7rem 1.5rem;margin-top:1rem;padding-top:1rem}
+}
+@media(max-width:420px){.zoning-navigation{gap:6px}.zoning-position{left:10px;bottom:12px;font-size:.8125rem}}
+
 </style>
 </head>
 <body>
@@ -295,6 +330,35 @@ svg text{font-family:var(--sans)}
   </div>
 </section>
 
+
+<!-- =========================================================== NEIGHBORHOOD ZONING -->
+<section id="zoning" aria-labelledby="zoning-title">
+  <div class="zoning-layout">
+    <div class="zoning-copy">
+      <h2 id="zoning-title">Five Manhattan neighborhoods, if they used all of their floor area allowance</h2>
+      <p>Today’s buildings are white. Red rises above them to show the floor area their lots still allow, including the City of Yes bonus.</p>
+      <p>Move between five Manhattan neighborhoods to watch that unused space take shape.</p>
+      <ul class="zoning-key" aria-label="Map legend">
+        <li><i aria-hidden="true"></i>Buildings today</li>
+        <li><i class="red" aria-hidden="true"></i>Unused floor area</li>
+      </ul>
+    </div>
+    <figure class="zoning-figure">
+      <div class="zoning-square">
+        <canvas id="zoning-view" role="img" aria-label="Axonometric neighborhood view: white buildings today, red unused floor area"></canvas>
+        <p id="zoning-status" role="status">Loading Manhattan’s buildings…</p>
+        <div class="zoning-position"><i aria-hidden="true"></i><span id="zoning-state">Buildings today</span></div>
+        <div class="zoning-track" aria-hidden="true"><i id="zoning-progress"></i></div>
+      </div>
+      <nav class="zoning-navigation" id="zoning-navigation" aria-label="Choose a Manhattan neighborhood">
+        <button type="button" id="zoning-previous" aria-label="Previous neighborhood" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7M7 12h14"/></svg></button>
+        <div class="zoning-name" aria-live="polite" aria-atomic="true"><strong id="zoning-name">Morningside Heights</strong><span id="zoning-count">4 of 5</span></div>
+        <button type="button" id="zoning-next" aria-label="Next neighborhood" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7M3 12h14"/></svg></button>
+      </nav>
+    </figure>
+  </div>
+</section>
+
 <!-- =========================================================== 5. THE POLICY LINK -->
 <section class="scene" id="policy" aria-label="What happens when the city rezones">
   <div class="stage">
@@ -302,8 +366,8 @@ svg text{font-family:var(--sans)}
   </div>
   <div class="steps">
     <div class="step"><div class="card"><p>The limits are set by the city, and the city changes them. Rezonings adopted from 2003 to 2007 alone covered about <b>188,000 lots</b>: 14 percent got a higher limit and 23 percent a lower one.</p></div></div>
-    <div class="step"><div class="card"><p>When a lot's limit went up, demolitions there rose about <b>2.2 times</b> as fast as on lots the city left alone. The pattern held in each of six rounds of rezoning between 2006 and 2024.</p><p class="note">95 percent interval: about 1.9 to 2.5. Each round compares a three-year period before a rezoning with one after it.</p></div></div>
-    <div class="step"><div class="card"><p>When the limit went down, the demolition rate fell to <b>0.68 times</b> that of lots left alone.</p><p class="note">Two cautions: the city tends to raise limits where it already expects growth, and to lower them after waves of teardowns. Both can make the effects look larger.</p></div></div>
+    <div class="step"><div class="card"><p>When a lot's limit went up, demolitions there rose about <b>2.2 times</b> as fast as on lots the city left alone. The pattern held in each of six rounds of rezoning between 2006 and 2024.</p><p class="note">95 percent interval: about 1.9 to 2.5. The grid indexes the comparison rate to 100: 216 represents 2.16 times that rate. Squares are illustrative, not observed building counts. Each round compares three years before a rezoning with three years after it.</p></div></div>
+    <div class="step"><div class="card"><p>When the limit went down, the demolition rate fell to <b>0.68 times</b> that of lots left alone.</p><p class="note">The grid resets to 100, then falls to 68. 95 percent interval: 0.57 to 0.82 times the comparison rate. Two cautions: the city tends to raise limits where it already expects growth, and to lower them after waves of teardowns. Both can make the effects look larger.</p></div></div>
     <div class="step"><div class="card"><p>In December 2024 the City Council adopted City of Yes for Housing Opportunity. Between the city's 2024 and 2026 lot records, about <b>541,000</b> lots with buildings got a higher limit, most of them through it.</p><p>If past patterns hold, this project's model expects about <b>3,500</b> building demolitions over three years under the new limits, against about 2,100 under the old ones. The rules are too new to test.</p></div></div>
     <div class="step tail"><div class="marker"></div></div>
   </div>
@@ -1166,41 +1230,66 @@ function drawReplacement(cv, a, grow, la, B) {
 /* ======================================================================= 5. POLICY */
 (() => {
   const svg = $('#svg-pol');
-  const UP = [['2006–09', 1.69, 1.28, 2.22], ['2009–12', 2.25, 1.66, 3.06], ['2012–15', 2.08, 1.38, 3.13], ['2015–18', 3.04, 1.72, 5.34], ['2018–21', 2.26, 1.45, 3.53], ['2021–24', 3.96, 2.13, 7.37]];
-  const DOWN = [['2006–09', .75, .55, 1.01], ['2009–12', .8, .59, 1.09], ['2012–15', .92, .54, 1.57], ['2018–21', .29, .14, .63], ['2021–24', .12, .03, .48]];
-  function draw(t) {
-    const B = chartBox(svg); const { x0, x1, y0, y1 } = B;
-    const lx = v => x0 + (x1 - x0) * (Math.log(clamp(v, .1, 8)) - Math.log(.1)) / (Math.log(8) - Math.log(.1));
-    const out = 1 - seg(t, 3.02, 3.3);
-    const axA = seg(t, 1.0, 1.35) * out, upA = seg(t, 1.05, 1.5) * out, dnA = seg(t, 2.05, 2.5) * out, rnd = seg(t, 1.3, 1.8);
-    let s = '';
-    const introA = seg(t, .15, .5) * (1 - seg(t, 1.02, 1.3));
-    if (introA > 0) s += bigNumber(B, '188,000', 'lots covered by rezonings the city adopted from 2003 to 2007', introA);
-    const cA = seg(t, 3.05, 3.4), cg = ease(seg(t, 3.15, 3.75));
-    if (cA > 0) {
-      const bars = [{ label: 'Old limits', v: 2101, fill: INK, op: 1, val: '2,101', vo: 1 }, { label: 'City of Yes limits', v: 3465 * cg, fill: RED, op: 1, fo: .35, dash: true, val: '3,465 (untested)', vo: seg(t, 3.6, 3.85) }];
-      const B2 = Object.assign({}, B, B.wide ? { x0: B.x0 + (B.x1 - B.x0) * .18, x1: B.x1 - (B.x1 - B.x0) * .18 } : {});
-      s += `<g opacity="${cA}">` + barsSVG(B2, [{ title: '', op: 1, bars }], 5000, { title: 'Building demolitions the model expects over three years', sub: 'same model, old and new zoning limits; the new version is untested' }) + '</g>';
+  svg.removeAttribute('aria-hidden');
+  svg.setAttribute('role', 'img');
+  function grid(B, t, alpha) {
+    const down = t >= 2.02;
+    const change = ease(down ? seg(t, 2.2, 2.72) : seg(t, 1.18, 1.78));
+    const total = down ? 100 - Math.round(32 * change) : 100 + Math.round(116 * change);
+    const left = B.wide ? B.x0 : 24, right = B.W - (B.wide ? B.W * .05 : 24);
+    const top = B.wide ? B.H * .13 : 24;
+    const size = Math.min(right-left, B.H * (B.wide ? .48 : .33), 430);
+    const title = 'Change in demolition rate after a rezoning';
+    const titleChars = Math.floor((right-left)/8);
+    const extra = (splitLines(title,titleChars).length-1)*21;
+    const ox = left + (right-left-size)/2, oy = top + 90 + extra;
+    const cell = size/15, q = cell*.79;
+    const baseline = 'Comparison rate = 100';
+    let g = `<g opacity="${alpha}">` + wrapText(title,left,top,titleChars,15,INK,600);
+    g += `<text x="${left}" y="${top+28+extra}" font-size="14" fill="${INK}">${down ? 'Zoning limit lowered' : 'Zoning limit raised'}</text>`;
+    const delta = down ? 100-total : total-100;
+    g += `<text x="${left}" y="${top+68+extra}" font-size="32" font-weight="600" fill="${down ? INK : RED}" class="num">${total}<tspan font-size="14" font-weight="400" fill="${MUTE}"> / 100</tspan></text>`;
+    g += `<text x="${right}" y="${top+66+extra}" text-anchor="end" font-size="14" fill="${down ? INK : RED}">${delta} ${down ? 'fewer' : 'more'}</text>`;
+    for (let i=0; i<225; i++) {
+      const x=ox+(i%15)*cell, y=oy+Math.floor(i/15)*cell;
+      if (i < total) {
+        const added = !down && i>=100;
+        const a = added ? ease(clamp(change*116-(i-100))) : 1;
+        const scale = added ? .45+.55*a : 1;
+        const d = q*(1-scale)/2;
+        g += `<rect class="policy-building" data-kind="${added ? 'added' : 'reference'}" x="${x+d}" y="${y+d}" width="${q*scale}" height="${q*scale}" fill="${added ? RED : INK}" opacity="${a}"/>`;
+      } else if (down && i<100) {
+        g += `<rect class="policy-avoided" x="${x}" y="${y}" width="${q}" height="${q}" fill="none" stroke="${MUTE}" stroke-width="1" stroke-dasharray="2 2"/>`;
+      }
     }
-    s += `<g opacity="${axA}">`;
-    s += chartHead('Change in demolition rate after a rezoning', 'relative to lots the city left alone (log scale)', x0, y0, B.W);
-    for (const v of [.125, .25, .5, 1, 2, 4]) { const x = lx(v); s += `<line x1="${x}" x2="${x}" y1="${y0}" y2="${y1}" stroke="${v === 1 ? INK : RULE}" stroke-width="${v === 1 ? 1.2 : 1}"/><text x="${x}" y="${y1 + 18}" text-anchor="middle" font-size="11" fill="${MUTE}">${v}×</text>`; }
-    s += `<text x="${lx(1) + 6}" y="${y1 - 6}" font-size="11" fill="${INK}">no change</text></g>`;
-    const row = (yy, data, pooled, lab, a, col) => {
-      let r = `<g opacity="${a}"><text x="${x0}" y="${yy - 38}" font-size="13" font-weight="600" fill="${INK}">${lab}</text>`;
-      data.forEach(([n, v, lo, hi], i) => { const y = yy + (i - (data.length - 1) / 2) * 7; r += `<line x1="${lx(lo)}" x2="${lx(hi)}" y1="${y}" y2="${y}" stroke="${col}" stroke-opacity="${.25 * rnd}"/><circle cx="${lx(v)}" cy="${y}" r="2.6" fill="${col}" fill-opacity="${.45 * rnd}"/>`; });
-      const [v, lo, hi] = pooled;
-      r += `<line x1="${lx(lo)}" x2="${lx(hi)}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="3"/><circle cx="${lx(v)}" cy="${yy}" r="7" fill="${col}" stroke="#fff" stroke-width="2"/>`;
-      r += `<text x="${lx(v)}" y="${yy - 14}" text-anchor="middle" font-size="15" font-weight="700" fill="${col}" class="num">${v.toFixed(2)}×</text></g>`;
-      return r;
-    };
-    const ya = y0 + (y1 - y0) * .3, yb = y0 + (y1 - y0) * .72;
-    s += row(ya, UP, [2.16, 1.85, 2.53], 'Limit raised', upA, RED);
-    s += row(yb, DOWN, [.68, .57, .82], 'Limit lowered', dnA, INK);
-    s += `<g opacity="${rnd * upA}">` + wrapText('Small dots: each round of rezoning. Large dots: all rounds pooled, with 95% intervals.', x0, y1 + 42, Math.floor((B.W - x0 - 12) / 5.9), 11, MUTE) + '</g>';
-    svg.innerHTML = s;
+    const fy=oy+size+20;
+    g += `<rect x="${ox}" y="${fy-10}" width="10" height="10" fill="${INK}"/><text x="${ox+16}" y="${fy}" font-size="12" fill="${INK}">${baseline}</text>`;
+    const ky=fy+21;
+    g += down ? `<rect x="${ox}" y="${ky-10}" width="10" height="10" fill="none" stroke="${MUTE}" stroke-dasharray="2 2"/><text x="${ox+16}" y="${ky}" font-size="12" fill="${INK}">Demolitions removed from the comparison</text>` : `<rect x="${ox}" y="${ky-10}" width="10" height="10" fill="${RED}"/><text x="${ox+16}" y="${ky}" font-size="12" fill="${INK}">Additional demolitions</text>`;
+    g += wrapText('Each square = 1 indexed demolition. Relative rates, not observed building counts.', ox, fy+45, Math.floor(size/6.1), 11, MUTE);
+    g += '</g>';
+    svg.dataset.gridTotal=total;
+    svg.dataset.gridDirection=down?'decrease':'increase';
+    svg.setAttribute('aria-label', `${down?'Lower':'Higher'} zoning limits: ${total} indexed demolitions compared with 100 at the comparison rate. Each square is one indexed demolition, not an observed building. Final relative rate: ${down?'0.68':'2.16'} times the comparison.`);
+    return g;
   }
-  addScene('policy', draw);
+  function draw(t) {
+    const B = chartBox(svg);
+    let s = '';
+    const introA = seg(t, .15, .5) * (1-seg(t, 1.0, 1.2));
+    if(introA>0)s+=bigNumber(B,'188,000','lots covered by rezonings the city adopted from 2003 to 2007',introA);
+    const gridA=seg(t,1.0,1.18)*(1-seg(t,3.02,3.3));
+    if(gridA>0)s+=grid(B,t,gridA);
+    const cA=seg(t,3.05,3.4), cg=ease(seg(t,3.15,3.75));
+    if(cA>0) {
+      const bars=[{label:'Old limits',v:2101,fill:INK,op:1,val:'2,101',vo:1},{label:'City of Yes limits',v:3465*cg,fill:RED,op:1,fo:.35,dash:true,val:'3,465 (untested)',vo:seg(t,3.6,3.85)}];
+      const B2=Object.assign({},B,B.wide?{x0:B.x0+(B.x1-B.x0)*.18,x1:B.x1-(B.x1-B.x0)*.18}:{});
+      s+=`<g opacity="${cA}">`+barsSVG(B2,[{title:'',op:1,bars}],5000,{title:'Building demolitions the model expects over three years',sub:'same model, old and new zoning limits; the new version is untested'})+'</g>';
+      if(cA>=1)svg.setAttribute('aria-label','Model projection over three years: 2,101 building demolitions under old limits and 3,465 under City of Yes limits. The new version is untested.');
+    }
+    svg.innerHTML=s;
+  }
+  addScene('policy',draw);
 })();
 
 /* ======================================================================= 6. MAP + LOOKUP */
@@ -1449,5 +1538,6 @@ const MAP = (() => {
 for (const sc of scenes) sc.resize && sc.resize();
 request();
 </script>
+<script type="module" src="zoning/neighborhood-map.js"></script>
 </body>
 </html>
